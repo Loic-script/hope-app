@@ -138,18 +138,20 @@ ouvert ; les autres moyens restent disponibles. Faire un premier essai avec les 
 
 ## 3. Les fichiers téléversés
 
-Photos, preuves de terrain, justificatifs et photos de bénéficiaires sont écrits dans
-`backend/uploads`. **Le disque d'un service Railway est effacé à chaque déploiement** : sans
-volume, ces fichiers disparaissent.
+Photos, preuves de terrain, justificatifs et photos de bénéficiaires sont écrits dans le
+dossier `UPLOADS_DIR` (par défaut `backend/uploads`). **Le disque d'un service est effacé à
+chaque déploiement** : sans volume, ces fichiers disparaissent, et le site affiche des images
+cassées (la base garde l'adresse, `/media/…` répond 404).
 
-Service HOPE → **+ New → Volume**, point de montage :
+Attacher un volume au service, puis donner **son point de montage** à `UPLOADS_DIR` :
 
-```
-/app/backend/uploads
-```
+| Hébergeur | Point de montage du volume | Variable |
+| --- | --- | --- |
+| Railway (**+ New → Volume**) | celui choisi, par exemple `/data` | `UPLOADS_DIR=/data` |
+| TwinsDeploi (Réglages → Ressources → Volume) | `/data`, imposé | `UPLOADS_DIR=/data` |
 
-(Railway place le dossier racine du service dans `/app` : avec la racine `AppHopePlat`, le
-dossier des fichiers est `/app/backend/uploads`.)
+Sur Railway, on peut aussi monter le volume sur `/app/backend/uploads` et laisser
+`UPLOADS_DIR` vide (Railway place le dossier racine du service dans `/app`).
 
 ## 4. Premier déploiement
 

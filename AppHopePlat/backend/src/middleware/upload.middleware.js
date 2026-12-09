@@ -1,21 +1,13 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import multer from 'multer';
 
+import { config } from '../config/env.js';
 import { ErreurValidation } from '../shared/errors.js';
 
-const dossierCourant = path.dirname(fileURLToPath(import.meta.url));
-
-export const DOSSIER_JUSTIFICATIFS = path.resolve(
-  dossierCourant,
-  '..',
-  '..',
-  'uploads',
-  'justificatifs'
-);
+export const DOSSIER_JUSTIFICATIFS = path.join(config.dossierFichiers, 'justificatifs');
 
 const TYPES_ACCEPTES = new Map([
   ['application/pdf', '.pdf'],
@@ -86,7 +78,7 @@ export function televerserJustificatif(req, res, suite) {
   });
 }
 
-export const DOSSIER_MEDIAS = path.resolve(dossierCourant, '..', '..', 'uploads', 'medias');
+export const DOSSIER_MEDIAS = path.join(config.dossierFichiers, 'medias');
 
 export const PREFIXE_MEDIAS = '/media';
 
@@ -173,7 +165,7 @@ export function televerserMedia(req, res, suite) {
   });
 }
 
-export const DOSSIER_PREUVES = path.resolve(dossierCourant, '..', '..', 'uploads', 'preuves');
+export const DOSSIER_PREUVES = path.join(config.dossierFichiers, 'preuves');
 
 const PREUVES_ACCEPTEES = new Map([
   ['image/jpeg', '.jpg'],

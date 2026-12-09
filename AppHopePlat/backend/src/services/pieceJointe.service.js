@@ -2,18 +2,15 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import sharp from 'sharp';
 
 import { config } from '../config/env.js';
 import { ErreurValidation } from '../shared/errors.js';
 
-const dossierCourant = path.dirname(fileURLToPath(import.meta.url));
-
 export const DOSSIER_MESSAGERIE = process.env.MESSAGERIE_DOSSIER
   ? path.resolve(process.env.MESSAGERIE_DOSSIER)
-  : path.resolve(dossierCourant, '..', '..', 'uploads', 'messagerie');
+  : path.join(config.dossierFichiers, 'messagerie');
 
 fs.mkdirSync(DOSSIER_MESSAGERIE, { recursive: true });
 

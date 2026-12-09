@@ -110,6 +110,10 @@ export const config = {
 
   servirFrontend: optionnel('SERVIR_FRONTEND', 'true') !== 'false',
 
+  dossierFichiers: path.resolve(
+    optionnel('UPLOADS_DIR', path.resolve(dossierCourant, '..', '..', 'uploads'))
+  ),
+
   jwt: {
     secret: secretJwt(),
     expiresIn: optionnel('JWT_EXPIRES_IN', '2h'),
