@@ -58,7 +58,7 @@ export default function PiedVitrine() {
         </p>
 
         <nav className="vitrine-pied__liens" aria-label="Informations sur le site">
-          <Link to="/a-propos">À propos</Link>
+          <Link to="/mentions-legales">Mentions légales</Link>
         </nav>
 
         <p className="vitrine-pied__copyright">Copyright © Hope for better life, 2024.</p>

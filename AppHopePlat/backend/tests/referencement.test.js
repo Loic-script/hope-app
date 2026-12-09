@@ -206,17 +206,26 @@ test('les donnees structurees recoivent l adresse et le logo, sans reseau social
   assert.equal(site.publisher['@id'], association['@id']);
 });
 
-test('la page a propos est servie avec son texte, lisible sans javascript', () => {
+test('les mentions legales sont servies avec leur texte et la signature, lisibles sans javascript', () => {
   const rendre = preparerCoquille(GABARIT, SITE);
-  const html = rendre(decrirePage('/a-propos'));
-  const racine = html.match(/<div id="root"><main>([\s\S]*?)<\/main><\/div>/)[1];
-  assert.match(racine, /<h1 class="apropos-hero__titre" id="apropos-titre">Le site et la plateforme HOPE<\/h1>/);
-  assert.match(racine, /réalisés par <strong>TwinsDev<\/strong>/);
-  assert.match(racine, /<li>RAZAFIMAMONJY Faneva Loïc<\/li><li>RAZAFIMAMONJY Fahendrena Marco<\/li>/);
-  assert.match(racine, /href="https:\/\/twinsdev\.ucan-mih\.com"/);
+  const html = rendre(decrirePage('/mentions-legales'));
+  const racine = html.match(/<div id="root"><div class="legal">([\s\S]*?)<\/main><\/div><\/div><\/div>/)[1];
+  assert.match(racine, /<h1 class="legal__titre">Mentions légales<\/h1>/);
+  assert.match(racine, /<h2><span class="legal__rang" aria-hidden="true">03<\/span>Conception et développement<\/h2>/);
+  assert.match(racine, /réalisés par <strong>TwinsDev<\/strong> :/);
+  assert.match(
+    racine,
+    /<li>RAZAFIMAMONJY Faneva Loïc – Conception et développement<\/li><li>RAZAFIMAMONJY Fahendrena Marco – Design et intégration<\/li>/
+  );
+  assert.match(racine, /<a href="https:\/\/twinsdev\.ucan-mih\.com" target="_blank" rel="noopener">twinsdev\.ucan-mih\.com<\/a>/);
+  assert.match(racine, /<a href="\/confidentialite">politique de confidentialité<\/a>/);
   assert.equal(compter(html, /<h1/g), 1);
   assert.match(rendre(decrirePage('/')), /<div id="root"><\/div>/);
-  assert.match(rendre(decrirePage('/a-propos/inconnu')), /<div id="root"><\/div>/);
+  assert.match(rendre(decrirePage('/conditions-utilisation')), /<div id="root"><\/div>/);
+});
+
+test('l ancienne page a propos renvoie vers les mentions legales', () => {
+  assert.deepEqual(decrirePage('/a-propos'), { genre: 'redirection', vers: '/mentions-legales' });
 });
 
 test('les robots trouvent les auteurs du site dans les donnees structurees', () => {

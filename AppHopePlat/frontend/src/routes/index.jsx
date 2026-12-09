@@ -73,7 +73,6 @@ const Actualites = lazy(() => import('../pages/vitrine/Actualites.jsx'));
 const Actualite = lazy(() => import('../pages/vitrine/Actualite.jsx'));
 const SEngager = lazy(() => import('../pages/vitrine/SEngager.jsx'));
 const Contact = lazy(() => import('../pages/vitrine/Contact.jsx'));
-const APropos = lazy(() => import('../pages/vitrine/APropos.jsx'));
 const PageIntrouvable = lazy(() => import('../pages/vitrine/PageIntrouvable.jsx'));
 const VerifierCourriel = lazy(() => import('../pages/MotDePasse.jsx').then((m) => ({ default: m.VerifierCourriel })));
 const PolitiqueConfidentialite = lazy(() =>
@@ -82,6 +81,7 @@ const PolitiqueConfidentialite = lazy(() =>
 const ConditionsUtilisation = lazy(() =>
   import('../pages/Legal.jsx').then((m) => ({ default: m.ConditionsUtilisation }))
 );
+const MentionsLegales = lazy(() => import('../pages/Legal.jsx').then((m) => ({ default: m.MentionsLegales })));
 const MotDePasseOublie = lazy(() => import('../pages/MotDePasse.jsx').then((m) => ({ default: m.MotDePasseOublie })));
 const ReinitialiserMotDePasse = lazy(() =>
   import('../pages/MotDePasse.jsx').then((m) => ({ default: m.ReinitialiserMotDePasse }))
@@ -163,7 +163,6 @@ export default function AppRoutes() {
         <Route path="/actualites" element={<Actualites />} />
         <Route path="/actualites/:id" element={<Actualite />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/a-propos" element={<APropos />} />
         <Route path="/s-engager" element={<SEngager />} />
         <Route path="*" element={<RouteInconnue />} />
       </Route>
@@ -193,6 +192,8 @@ export default function AppRoutes() {
       <Route path="/verifier-courriel" element={<VerifierCourriel />} />
       <Route path="/confidentialite" element={<PolitiqueConfidentialite />} />
       <Route path="/conditions-utilisation" element={<ConditionsUtilisation />} />
+      <Route path="/mentions-legales" element={<MentionsLegales />} />
+      <Route path="/a-propos" element={<Navigate to="/mentions-legales" replace />} />
 
       <Route element={<RequireDonateur />}>
         <Route element={<DonateurLayout />}>

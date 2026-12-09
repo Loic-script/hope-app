@@ -7,7 +7,7 @@ export default function LiensLegaux({ className = '' }) {
       <span aria-hidden="true">·</span>
       <Link to="/confidentialite">Confidentialité</Link>
       <span aria-hidden="true">·</span>
-      <Link to="/a-propos">À propos</Link>
+      <Link to="/mentions-legales">Mentions légales</Link>
     </nav>
   );
 }

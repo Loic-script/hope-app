@@ -56,7 +56,7 @@ async function auditer(page, nom) {
 }
 
 test('pages publiques', async ({ page }) => {
-  for (const chemin of ['/', '/nous-decouvrir', '/nos-projets', '/actualites', '/s-engager', '/contact', '/a-propos', '/authentification', '/confidentialite', '/conditions-utilisation', '/mot-de-passe-oublie']) {
+  for (const chemin of ['/', '/nous-decouvrir', '/nos-projets', '/actualites', '/s-engager', '/contact', '/authentification', '/confidentialite', '/conditions-utilisation', '/mentions-legales', '/mot-de-passe-oublie']) {
     await page.goto(chemin);
     await page.waitForLoadState('networkidle');
     await auditer(page, chemin);

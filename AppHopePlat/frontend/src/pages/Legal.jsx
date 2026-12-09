@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import HopeLogo from '../components/HopeLogo.jsx';
+import { MENTIONS_LEGALES } from '../utils/pagesDuSite.js';
 
 export const VERSION_CONDITIONS = '2026-09-25';
 const DATE_VERSION = '25 septembre 2026';
@@ -399,6 +400,48 @@ const CONDITIONS = [
   },
 ];
 
+function LienMention({ vers, libelle }) {
+  if (vers.startsWith('/')) return <Link to={vers}>{libelle}</Link>;
+  if (/^https?:/.test(vers)) {
+    return (
+      <a href={vers} target="_blank" rel="noopener">
+        {libelle}
+      </a>
+    );
+  }
+  return <a href={vers}>{libelle}</a>;
+}
+
+function Morceaux({ morceaux }) {
+  return morceaux.map((morceau, position) => {
+    if (typeof morceau === 'string') return morceau;
+    if (morceau.gras) return <strong key={position}>{morceau.gras}</strong>;
+    return <LienMention key={position} {...morceau.lien} />;
+  });
+}
+
+const MENTIONS = MENTIONS_LEGALES.articles.map((article) => ({
+  id: article.id,
+  titre: article.titre,
+  contenu: (
+    <>
+      {article.blocs.map((bloc, position) =>
+        bloc.liste ? (
+          <ul key={position}>
+            {bloc.liste.map((element) => (
+              <li key={element}>{element}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={position}>
+            <Morceaux morceaux={bloc.paragraphe} />
+          </p>
+        )
+      )}
+    </>
+  ),
+}));
+
 const DOCUMENTS = {
   confidentialite: {
     chemin: '/confidentialite',
@@ -415,6 +458,14 @@ const DOCUMENTS = {
     titre: 'Conditions générales d’utilisation',
     chapeau: 'Les règles communes aux donateurs, bénévoles et bailleurs de la plateforme HOPE.',
     articles: CONDITIONS,
+  },
+  mentions: {
+    chemin: '/mentions-legales',
+    court: 'Mentions légales',
+    tresCourt: 'Mentions',
+    titre: MENTIONS_LEGALES.titre,
+    chapeau: MENTIONS_LEGALES.chapeau,
+    articles: MENTIONS,
   },
 };
 
@@ -459,7 +510,8 @@ function PageLegale({ cle }) {
     setActif(id);
   }
 
-  const autre = cle === 'confidentialite' ? DOCUMENTS.conditions : DOCUMENTS.confidentialite;
+  const cles = Object.keys(DOCUMENTS);
+  const autre = DOCUMENTS[cles[(cles.indexOf(cle) + 1) % cles.length]];
 
   return (
     <div className="legal">
@@ -568,4 +620,8 @@ export function PolitiqueConfidentialite() {
 
 export function ConditionsUtilisation() {
   return <PageLegale cle="conditions" />;
+}
+
+export function MentionsLegales() {
+  return <PageLegale cle="mentions" />;
 }

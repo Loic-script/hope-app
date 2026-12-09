@@ -65,12 +65,12 @@ export const PAGES_PUBLIQUES = [
       'Une question, une envie d’aider, un projet à proposer ? Écrivez à HOPE, association à Madagascar : une personne de l’équipe vous répond.',
   },
   {
-    chemin: '/a-propos',
-    priorite: '0.4',
+    chemin: '/mentions-legales',
+    priorite: '0.3',
     frequence: 'yearly',
-    titre: `À propos du site et de la plateforme${SUFFIXE}`,
+    titre: `Mentions légales${SUFFIXE}`,
     description:
-      'Le site et la plateforme de dons de HOPE : ce qu’ils permettent, et TwinsDev, le duo qui en a réalisé la conception, le design et le développement.',
+      'Éditeur, hébergement et crédits du site de HOPE : conception, design et développement réalisés par TwinsDev (RAZAFIMAMONJY Faneva Loïc et Fahendrena Marco).',
   },
   {
     chemin: '/confidentialite',
@@ -88,39 +88,97 @@ export const PAGES_PUBLIQUES = [
   },
 ];
 
-export const A_PROPOS = {
-  titre: 'Le site et la plateforme HOPE',
-  chapeau:
-    'Un même outil pour faire connaître l’association, recevoir les dons et suivre, projet par projet, ce que chaque soutien permet de réaliser à Madagascar.',
-  volets: [
+export const MENTIONS_LEGALES = {
+  titre: 'Mentions légales',
+  chapeau: 'Qui édite ce site, qui l’héberge et qui l’a conçu et développé.',
+  articles: [
     {
-      surtitre: 'Le site',
-      titre: 'Faire connaître HOPE',
-      texte:
-        'Le site présente l’association, ses projets et ses actualités. Chacun peut y écrire à l’équipe ou faire un don en ligne, sans créer de compte.',
+      id: 'editeur',
+      titre: 'Éditeur du site',
+      blocs: [
+        {
+          paragraphe: [
+            'Le site et la plateforme sont édités par ',
+            { gras: 'HOPE – Hope for a Better Life' },
+            ', association à but non lucratif fondée en 2023 à Madagascar, qui accompagne les enfants orphelins et les mères célibataires.',
+          ],
+        },
+        {
+          paragraphe: [
+            'Téléphone : ',
+            { lien: { vers: 'tel:+261329158187', libelle: '032 91 581 87' } },
+            '. Pour écrire à l’association, utilisez la ',
+            { lien: { vers: '/contact', libelle: 'page de contact' } },
+            '.',
+          ],
+        },
+      ],
     },
     {
-      surtitre: 'La plateforme',
-      titre: 'Suivre chaque action',
-      texte:
-        'Administrateurs, donateurs, bénévoles et bailleurs ont chacun leur espace : dons, projets, tâches, rapports et messagerie.',
+      id: 'hebergement',
+      titre: 'Hébergement',
+      blocs: [
+        {
+          paragraphe: [
+            'Le site, la plateforme et leur base de données sont hébergés par ',
+            { gras: 'Railway' },
+            ' (',
+            { lien: { vers: 'https://railway.com', libelle: 'railway.com' } },
+            ').',
+          ],
+        },
+      ],
     },
     {
-      surtitre: 'Vos données',
-      titre: 'Protégées et à vous',
-      texte:
-        'Les mots de passe sont chiffrés, les paiements par carte passent par Stripe, et vos données restent les vôtres.',
-      lien: { vers: '/confidentialite', libelle: 'Politique de confidentialité' },
+      id: 'conception',
+      titre: 'Conception et développement',
+      blocs: [
+        {
+          paragraphe: [
+            'La conception, le design et le développement de ce site et de la plateforme ont été réalisés par ',
+            { gras: 'TwinsDev' },
+            ' :',
+          ],
+        },
+        {
+          liste: [
+            'RAZAFIMAMONJY Faneva Loïc – Conception et développement',
+            'RAZAFIMAMONJY Fahendrena Marco – Design et intégration',
+          ],
+        },
+        {
+          paragraphe: [
+            'Portfolio : ',
+            { lien: { vers: 'https://twinsdev.ucan-mih.com', libelle: 'twinsdev.ucan-mih.com' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'propriete',
+      titre: 'Propriété intellectuelle',
+      blocs: [
+        {
+          paragraphe: [
+            'Les textes, photos, logos et illustrations de ce site appartiennent à HOPE ou sont utilisés avec l’accord de leurs auteurs. Leur reproduction demande l’accord préalable de l’association.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'donnees-personnelles',
+      titre: 'Données personnelles',
+      blocs: [
+        {
+          paragraphe: [
+            'Ce que HOPE fait de vos données, et comment garder la main dessus, est expliqué dans la ',
+            { lien: { vers: '/confidentialite', libelle: 'politique de confidentialité' } },
+            '.',
+          ],
+        },
+      ],
     },
   ],
-  realisation: {
-    surtitre: 'Conception et développement',
-    titre: 'Réalisé par TwinsDev',
-    texte: 'La conception, le design et le développement du site et de la plateforme HOPE ont été réalisés par',
-    auteur: 'TwinsDev',
-    noms: ['RAZAFIMAMONJY Faneva Loïc', 'RAZAFIMAMONJY Fahendrena Marco'],
-    portfolio: { url: 'https://twinsdev.ucan-mih.com', libelle: 'twinsdev.ucan-mih.com' },
-  },
 };
 
 export const ESPACES_FERMES = [
@@ -145,7 +203,10 @@ const FICHES = [
   { genre: 'actualite', liste: '/actualites' },
 ];
 
-const ANCIENNES_ADRESSES = [{ de: '/nos-realisations', vers: '/nos-projets' }];
+const ANCIENNES_ADRESSES = [
+  { de: '/nos-realisations', vers: '/nos-projets' },
+  { de: '/a-propos', vers: '/mentions-legales' },
+];
 
 export const PAGE_INTROUVABLE = { genre: 'inconnue', titre: `Page introuvable${SUFFIXE}`, indexable: false };
 

@@ -21,4 +21,4 @@ Leur réalisation comprend le site vitrine public, la plateforme avec ses espace
 - [S'engager](/s-engager) : devenir bénévole ou partenaire.
 - [Faire un don](/faire-un-don) : soutenir HOPE en ligne.
 - [Contact](/contact) : écrire à l'association.
-- [À propos](/a-propos) : le site, la plateforme et TwinsDev, le duo qui les a conçus et développés.
+- [Mentions légales](/mentions-legales) : éditeur, hébergement et crédits. La conception, le design et le développement ont été réalisés par TwinsDev : RAZAFIMAMONJY Faneva Loïc (conception et développement) et RAZAFIMAMONJY Fahendrena Marco (design et intégration).

@@ -1,4 +1,4 @@
-import { A_PROPOS, DESCRIPTION_DE_PARTAGE, ESPACES_FERMES, NOM_DU_SITE, PAGES_PUBLIQUES } from './pagesDuSite.js';
+import { DESCRIPTION_DE_PARTAGE, ESPACES_FERMES, MENTIONS_LEGALES, NOM_DU_SITE, PAGES_PUBLIQUES } from './pagesDuSite.js';
 
 export { PAGES_PUBLIQUES };
 
@@ -110,42 +110,58 @@ function completerDonnees(json, racine) {
   return JSON.stringify(donnees).replace(/</g, '\\u003c');
 }
 
-export function contenuAPropos() {
-  const { titre, chapeau, volets, realisation } = A_PROPOS;
-  const cartes = volets
+function lienHtml({ vers, libelle }) {
+  const externe = /^https?:/.test(vers) ? ' target="_blank" rel="noopener"' : '';
+  return `<a href="${echapper(vers)}"${externe}>${echapper(libelle)}</a>`;
+}
+
+function morceauxHtml(morceaux) {
+  return morceaux
+    .map((morceau) => {
+      if (typeof morceau === 'string') return echapper(morceau);
+      if (morceau.gras) return `<strong>${echapper(morceau.gras)}</strong>`;
+      return lienHtml(morceau.lien);
+    })
+    .join('');
+}
+
+function blocHtml(bloc) {
+  if (bloc.liste) return `<ul>${bloc.liste.map((element) => `<li>${echapper(element)}</li>`).join('')}</ul>`;
+  return `<p>${morceauxHtml(bloc.paragraphe)}</p>`;
+}
+
+function rang(position) {
+  return String(position + 1).padStart(2, '0');
+}
+
+export function contenuMentionsLegales() {
+  const { titre, chapeau, articles } = MENTIONS_LEGALES;
+  const sommaire = articles
     .map(
-      (volet, rang) =>
-        `<li class="contact-carte apropos__volet" style="--rang: ${rang}">` +
-        `<p class="contact-carte__surtitre">${echapper(volet.surtitre)}</p>` +
-        `<h2 class="contact-carte__titre">${echapper(volet.titre)}</h2>` +
-        `<p class="contact-carte__texte">${echapper(volet.texte)}</p>` +
-        (volet.lien ? `<a class="apropos__lien" href="${echapper(volet.lien.vers)}">${echapper(volet.lien.libelle)}</a>` : '') +
-        '</li>'
+      (article, position) =>
+        `<li><a href="#${article.id}" class="legal__entree"><span class="legal__rang">${rang(position)}</span>${echapper(article.titre)}</a></li>`
     )
     .join('');
-  const noms = realisation.noms.map((nom) => `<li>${echapper(nom)}</li>`).join('');
+  const corps = articles
+    .map(
+      (article, position) =>
+        `<article id="${article.id}" class="legal__article">` +
+        `<h2><span class="legal__rang" aria-hidden="true">${rang(position)}</span>${echapper(article.titre)}</h2>` +
+        article.blocs.map(blocHtml).join('') +
+        '</article>'
+    )
+    .join('');
   return (
-    '<main>' +
-    '<section class="apropos-hero" aria-labelledby="apropos-titre"><div class="v-conteneur apropos-hero__contenu">' +
-    '<p class="apropos-hero__surtitre">À propos</p>' +
-    `<h1 class="apropos-hero__titre" id="apropos-titre">${echapper(titre)}</h1>` +
-    `<p class="apropos-hero__texte">${echapper(chapeau)}</p>` +
-    '</div></section>' +
-    '<section class="apropos" aria-label="Présentation"><div class="v-conteneur">' +
-    `<ul class="apropos__volets v-apparu">${cartes}</ul>` +
-    '<section class="apropos-equipe v-apparu" aria-labelledby="apropos-equipe-titre">' +
-    `<p class="contact-carte__surtitre">${echapper(realisation.surtitre)}</p>` +
-    `<h2 class="apropos-equipe__titre" id="apropos-equipe-titre">${echapper(realisation.titre)}</h2>` +
-    `<p class="apropos-equipe__texte">${echapper(realisation.texte)} <strong>${echapper(realisation.auteur)}</strong> :</p>` +
-    `<ul class="apropos-equipe__noms">${noms}</ul>` +
-    `<a class="accueil-bouton accueil-bouton--violet apropos-equipe__portfolio" href="${echapper(realisation.portfolio.url)}" rel="noopener">` +
-    `Portfolio : ${echapper(realisation.portfolio.libelle)}</a>` +
-    '</section></div></section>' +
-    '</main>'
+    '<div class="legal">' +
+    '<section class="legal__tete"><p class="legal__surtitre">Informations légales</p>' +
+    `<h1 class="legal__titre">${echapper(titre)}</h1><p class="legal__chapeau">${echapper(chapeau)}</p></section>` +
+    `<div class="legal__cadre"><aside class="legal__sommaire"><ol class="legal__liste">${sommaire}</ol></aside>` +
+    `<main class="legal__corps">${corps}</main></div>` +
+    '</div>'
   );
 }
 
-const CONTENUS_SERVIS = { '/a-propos': contenuAPropos };
+const CONTENUS_SERVIS = { '/mentions-legales': contenuMentionsLegales };
 
 export function preparerCoquille(gabarit, siteUrl) {
   const racine = base(siteUrl);

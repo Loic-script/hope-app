@@ -10,26 +10,29 @@ test('le choix des espaces ; l authentification mene aux textes legaux', async (
   await sansDebordement(page);
 });
 
-test('a propos : le pied de page et la connexion y menent, TwinsDev y est credite', async ({ page }) => {
+test('mentions legales : le pied de page et la connexion y menent, TwinsDev y signe', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.vitrine-pied__liens').getByRole('link', { name: 'À propos' }).click();
-  await expect(page).toHaveURL(/\/a-propos$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Le site et la plateforme HOPE');
-  const equipe = page.locator('.apropos-equipe');
-  await expect(equipe).toContainText('TwinsDev');
-  await expect(equipe.locator('.apropos-equipe__noms li')).toHaveText([
-    'RAZAFIMAMONJY Faneva Loïc',
-    'RAZAFIMAMONJY Fahendrena Marco',
+  await page.locator('.vitrine-pied__liens').getByRole('link', { name: 'Mentions légales' }).click();
+  await expect(page).toHaveURL(/\/mentions-legales$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mentions légales');
+  const conception = page.locator('#conception');
+  await expect(conception).toContainText('TwinsDev');
+  await expect(conception.locator('li')).toHaveText([
+    'RAZAFIMAMONJY Faneva Loïc – Conception et développement',
+    'RAZAFIMAMONJY Fahendrena Marco – Design et intégration',
   ]);
-  await expect(equipe.getByRole('link', { name: /twinsdev\.ucan-mih\.com/ })).toHaveAttribute(
+  await expect(conception.getByRole('link', { name: 'twinsdev.ucan-mih.com' })).toHaveAttribute(
     'href',
     'https://twinsdev.ucan-mih.com'
   );
   await sansDebordement(page);
 
   await page.goto('/authentification');
-  await page.locator('.liens-legaux').getByRole('link', { name: 'À propos' }).click();
-  await expect(page).toHaveURL(/\/a-propos$/);
+  await page.locator('.liens-legaux').getByRole('link', { name: 'Mentions légales' }).click();
+  await expect(page).toHaveURL(/\/mentions-legales$/);
+
+  await page.goto('/a-propos');
+  await expect(page).toHaveURL(/\/mentions-legales$/);
 });
 
 test('la politique de confidentialite : sommaire, articles, contact', async ({ page }) => {
