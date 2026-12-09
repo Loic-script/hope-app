@@ -472,7 +472,8 @@ horizontal en 430 px, la déconnexion.
 ## Auteur
 
 Site vitrine et plateforme HOPE conçus et développés par **TwinsDev**
-([linkedin.com/in/twinsdev](https://www.linkedin.com/in/twinsdev/)), duo de développeurs et
+(portfolio [twinsdev.ucan-mih.com](https://twinsdev.ucan-mih.com),
+[linkedin.com/in/twinsdev](https://www.linkedin.com/in/twinsdev/)), duo de développeurs et
 informaticiens à Madagascar :
 
 - **RAZAFIMAMONJY Faneva Loïc** (Loïc ; aussi écrit Faneva Loïc RAZAFIMAMONJY, Loïc RAZAFIMAMONJY,

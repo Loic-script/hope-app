@@ -552,6 +552,7 @@
 }
 
 .liens-legaux {
+  position: relative;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -572,6 +573,16 @@
   color: var(--hope-violet);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .liens-legaux {
+    column-gap: 18px;
+  }
+
+  .liens-legaux > span {
+    display: none;
+  }
 }
 
 .legal__onglet-court {

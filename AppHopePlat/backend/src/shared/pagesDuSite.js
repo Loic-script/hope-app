@@ -65,6 +65,14 @@ export const PAGES_PUBLIQUES = [
       'Une question, une envie d’aider, un projet à proposer ? Écrivez à HOPE, association à Madagascar : une personne de l’équipe vous répond.',
   },
   {
+    chemin: '/a-propos',
+    priorite: '0.4',
+    frequence: 'yearly',
+    titre: `À propos du site et de la plateforme${SUFFIXE}`,
+    description:
+      'Le site et la plateforme de dons de HOPE : ce qu’ils permettent, et TwinsDev, le duo qui en a réalisé la conception, le design et le développement.',
+  },
+  {
     chemin: '/confidentialite',
     priorite: '0.3',
     frequence: 'yearly',

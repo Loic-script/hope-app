@@ -6,8 +6,30 @@ test('le choix des espaces ; l authentification mene aux textes legaux', async (
   await page.goto('/espaces');
   await expect(page.getByRole('link', { name: 'Donateur, bénévole ou bailleur' })).toBeVisible();
   await page.goto('/authentification');
-  await expect(page.locator('.liens-legaux a')).toHaveCount(2);
+  await expect(page.locator('.liens-legaux a')).toHaveCount(3);
   await sansDebordement(page);
+});
+
+test('a propos : le pied de page et la connexion y menent, TwinsDev y est credite', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.vitrine-pied__liens').getByRole('link', { name: 'À propos' }).click();
+  await expect(page).toHaveURL(/\/a-propos$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Le site et la plateforme HOPE');
+  const equipe = page.locator('.apropos-equipe');
+  await expect(equipe).toContainText('TwinsDev');
+  await expect(equipe.locator('.apropos-equipe__noms li')).toHaveText([
+    'RAZAFIMAMONJY Faneva Loïc',
+    'RAZAFIMAMONJY Fahendrena Marco',
+  ]);
+  await expect(equipe.getByRole('link', { name: /twinsdev\.ucan-mih\.com/ })).toHaveAttribute(
+    'href',
+    'https://twinsdev.ucan-mih.com'
+  );
+  await sansDebordement(page);
+
+  await page.goto('/authentification');
+  await page.locator('.liens-legaux').getByRole('link', { name: 'À propos' }).click();
+  await expect(page).toHaveURL(/\/a-propos$/);
 });
 
 test('la politique de confidentialite : sommaire, articles, contact', async ({ page }) => {

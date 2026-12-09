@@ -73,6 +73,7 @@ const Actualites = lazy(() => import('../pages/vitrine/Actualites.jsx'));
 const Actualite = lazy(() => import('../pages/vitrine/Actualite.jsx'));
 const SEngager = lazy(() => import('../pages/vitrine/SEngager.jsx'));
 const Contact = lazy(() => import('../pages/vitrine/Contact.jsx'));
+const APropos = lazy(() => import('../pages/vitrine/APropos.jsx'));
 const PageIntrouvable = lazy(() => import('../pages/vitrine/PageIntrouvable.jsx'));
 const VerifierCourriel = lazy(() => import('../pages/MotDePasse.jsx').then((m) => ({ default: m.VerifierCourriel })));
 const PolitiqueConfidentialite = lazy(() =>
@@ -162,6 +163,7 @@ export default function AppRoutes() {
         <Route path="/actualites" element={<Actualites />} />
         <Route path="/actualites/:id" element={<Actualite />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/a-propos" element={<APropos />} />
         <Route path="/s-engager" element={<SEngager />} />
         <Route path="*" element={<RouteInconnue />} />
       </Route>

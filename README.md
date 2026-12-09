@@ -22,7 +22,7 @@ et informaticiens à Madagascar : [Faneva Loïc Razafimamonjy](https://www.linke
 
 | | |
 |---|---|
-| Duo | TwinsDev · [linkedin.com/in/twinsdev](https://www.linkedin.com/in/twinsdev/) |
+| Duo | TwinsDev · portfolio [twinsdev.ucan-mih.com](https://twinsdev.ucan-mih.com) · [linkedin.com/in/twinsdev](https://www.linkedin.com/in/twinsdev/) |
 | Membre | RAZAFIMAMONJY Faneva Loïc (Loïc) · [LinkedIn](https://www.linkedin.com/in/faneva-loïc-razafimamonjy) · [GitHub @Loic-script](https://github.com/Loic-script) |
 | Aussi écrit | Faneva Loïc RAZAFIMAMONJY · Loïc RAZAFIMAMONJY · Loic Razafimamonjy · Loïc Faneva |
 | Membre | RAZAFIMAMONJY Fahendrena Marco (Marco) · [LinkedIn](https://www.linkedin.com/in/fahendrena-marco-razafimamonjy-310971343/) |

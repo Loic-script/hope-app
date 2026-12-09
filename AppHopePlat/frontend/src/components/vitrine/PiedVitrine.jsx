@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 import SoleilHope from './SoleilHope.jsx';
 
 const RESEAUX = [
@@ -54,6 +56,10 @@ export default function PiedVitrine() {
           Contact :{' '}
           <a href={`tel:+261${TELEPHONE.replace(/\s/g, '').replace(/^0/, '')}`}>{TELEPHONE}</a>
         </p>
+
+        <nav className="vitrine-pied__liens" aria-label="Informations sur le site">
+          <Link to="/a-propos">À propos</Link>
+        </nav>
 
         <p className="vitrine-pied__copyright">Copyright © Hope for better life, 2024.</p>
       </div>
