@@ -2,17 +2,14 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import sharp from 'sharp';
 
 import { config } from '../config/env.js';
 import { ErreurValidation } from '../shared/errors.js';
 
-const dossierCourant = path.dirname(fileURLToPath(import.meta.url));
-
 export const DOSSIER_PHOTOS_BENEFICIAIRES = path.resolve(
-  process.env.BENEFICIAIRES_DOSSIER || path.join(dossierCourant, '..', '..', 'uploads', 'beneficiaires')
+  process.env.BENEFICIAIRES_DOSSIER || path.join(config.dossierFichiers, 'beneficiaires')
 );
 
 const COTE_MAX = 1000;
