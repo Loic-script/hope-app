@@ -88,6 +88,41 @@ export const PAGES_PUBLIQUES = [
   },
 ];
 
+export const A_PROPOS = {
+  titre: 'Le site et la plateforme HOPE',
+  chapeau:
+    'Un même outil pour faire connaître l’association, recevoir les dons et suivre, projet par projet, ce que chaque soutien permet de réaliser à Madagascar.',
+  volets: [
+    {
+      surtitre: 'Le site',
+      titre: 'Faire connaître HOPE',
+      texte:
+        'Le site présente l’association, ses projets et ses actualités. Chacun peut y écrire à l’équipe ou faire un don en ligne, sans créer de compte.',
+    },
+    {
+      surtitre: 'La plateforme',
+      titre: 'Suivre chaque action',
+      texte:
+        'Administrateurs, donateurs, bénévoles et bailleurs ont chacun leur espace : dons, projets, tâches, rapports et messagerie.',
+    },
+    {
+      surtitre: 'Vos données',
+      titre: 'Protégées et à vous',
+      texte:
+        'Les mots de passe sont chiffrés, les paiements par carte passent par Stripe, et vos données restent les vôtres.',
+      lien: { vers: '/confidentialite', libelle: 'Politique de confidentialité' },
+    },
+  ],
+  realisation: {
+    surtitre: 'Conception et développement',
+    titre: 'Réalisé par TwinsDev',
+    texte: 'La conception, le design et le développement du site et de la plateforme HOPE ont été réalisés par',
+    auteur: 'TwinsDev',
+    noms: ['RAZAFIMAMONJY Faneva Loïc', 'RAZAFIMAMONJY Fahendrena Marco'],
+    portfolio: { url: 'https://twinsdev.ucan-mih.com', libelle: 'twinsdev.ucan-mih.com' },
+  },
+};
+
 export const ESPACES_FERMES = [
   { chemin: '/admin', titre: `Administration${SUFFIXE}` },
   { chemin: '/donateur', titre: `Espace donateur${SUFFIXE}` },

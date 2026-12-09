@@ -206,6 +206,19 @@ test('les donnees structurees recoivent l adresse et le logo, sans reseau social
   assert.equal(site.publisher['@id'], association['@id']);
 });
 
+test('la page a propos est servie avec son texte, lisible sans javascript', () => {
+  const rendre = preparerCoquille(GABARIT, SITE);
+  const html = rendre(decrirePage('/a-propos'));
+  const racine = html.match(/<div id="root"><main>([\s\S]*?)<\/main><\/div>/)[1];
+  assert.match(racine, /<h1 class="apropos-hero__titre" id="apropos-titre">Le site et la plateforme HOPE<\/h1>/);
+  assert.match(racine, /réalisés par <strong>TwinsDev<\/strong>/);
+  assert.match(racine, /<li>RAZAFIMAMONJY Faneva Loïc<\/li><li>RAZAFIMAMONJY Fahendrena Marco<\/li>/);
+  assert.match(racine, /href="https:\/\/twinsdev\.ucan-mih\.com"/);
+  assert.equal(compter(html, /<h1/g), 1);
+  assert.match(rendre(decrirePage('/')), /<div id="root"><\/div>/);
+  assert.match(rendre(decrirePage('/a-propos/inconnu')), /<div id="root"><\/div>/);
+});
+
 test('les robots trouvent les auteurs du site dans les donnees structurees', () => {
   const html = preparerCoquille(GABARIT, SITE)(decrirePage('/'));
   const donnees = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

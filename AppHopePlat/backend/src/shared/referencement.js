@@ -1,4 +1,4 @@
-import { DESCRIPTION_DE_PARTAGE, ESPACES_FERMES, NOM_DU_SITE, PAGES_PUBLIQUES } from './pagesDuSite.js';
+import { A_PROPOS, DESCRIPTION_DE_PARTAGE, ESPACES_FERMES, NOM_DU_SITE, PAGES_PUBLIQUES } from './pagesDuSite.js';
 
 export { PAGES_PUBLIQUES };
 
@@ -10,6 +10,7 @@ const FERMES = ['/api/', '/media/', ...ESPACES_FERMES.map((espace) => espace.che
 const BALISE = /\s*<(?:meta|link)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 const DE_PAGE = /\s(?:name="(?:description|robots)"|property="og:(?:title|description|url|image[^"]*)"|rel="canonical")/i;
 const TITRE = /<title>[\s\S]*?<\/title>/i;
+const RACINE_VIDE = '<div id="root"></div>';
 const DONNEES_STRUCTUREES = /(<script\b[^>]*\btype="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/i;
 
 function base(siteUrl) {
@@ -109,6 +110,43 @@ function completerDonnees(json, racine) {
   return JSON.stringify(donnees).replace(/</g, '\\u003c');
 }
 
+export function contenuAPropos() {
+  const { titre, chapeau, volets, realisation } = A_PROPOS;
+  const cartes = volets
+    .map(
+      (volet, rang) =>
+        `<li class="contact-carte apropos__volet" style="--rang: ${rang}">` +
+        `<p class="contact-carte__surtitre">${echapper(volet.surtitre)}</p>` +
+        `<h2 class="contact-carte__titre">${echapper(volet.titre)}</h2>` +
+        `<p class="contact-carte__texte">${echapper(volet.texte)}</p>` +
+        (volet.lien ? `<a class="apropos__lien" href="${echapper(volet.lien.vers)}">${echapper(volet.lien.libelle)}</a>` : '') +
+        '</li>'
+    )
+    .join('');
+  const noms = realisation.noms.map((nom) => `<li>${echapper(nom)}</li>`).join('');
+  return (
+    '<main>' +
+    '<section class="apropos-hero" aria-labelledby="apropos-titre"><div class="v-conteneur apropos-hero__contenu">' +
+    '<p class="apropos-hero__surtitre">À propos</p>' +
+    `<h1 class="apropos-hero__titre" id="apropos-titre">${echapper(titre)}</h1>` +
+    `<p class="apropos-hero__texte">${echapper(chapeau)}</p>` +
+    '</div></section>' +
+    '<section class="apropos" aria-label="Présentation"><div class="v-conteneur">' +
+    `<ul class="apropos__volets v-apparu">${cartes}</ul>` +
+    '<section class="apropos-equipe v-apparu" aria-labelledby="apropos-equipe-titre">' +
+    `<p class="contact-carte__surtitre">${echapper(realisation.surtitre)}</p>` +
+    `<h2 class="apropos-equipe__titre" id="apropos-equipe-titre">${echapper(realisation.titre)}</h2>` +
+    `<p class="apropos-equipe__texte">${echapper(realisation.texte)} <strong>${echapper(realisation.auteur)}</strong> :</p>` +
+    `<ul class="apropos-equipe__noms">${noms}</ul>` +
+    `<a class="accueil-bouton accueil-bouton--violet apropos-equipe__portfolio" href="${echapper(realisation.portfolio.url)}" rel="noopener">` +
+    `Portfolio : ${echapper(realisation.portfolio.libelle)}</a>` +
+    '</section></div></section>' +
+    '</main>'
+  );
+}
+
+const CONTENUS_SERVIS = { '/a-propos': contenuAPropos };
+
 export function preparerCoquille(gabarit, siteUrl) {
   const racine = base(siteUrl);
   if (!TITRE.test(gabarit)) return () => gabarit;
@@ -122,5 +160,15 @@ export function preparerCoquille(gabarit, siteUrl) {
   const avant = html.slice(0, titre.index);
   const apres = html.slice(titre.index + titre[0].length);
 
-  return (page) => `${avant}${balisesDeLaPage(racine, page)}${apres}`;
+  const contenus = Object.fromEntries(
+    Object.entries(CONTENUS_SERVIS).map(([chemin, produire]) => [
+      chemin,
+      apres.replace(RACINE_VIDE, `<div id="root">${produire()}</div>`),
+    ])
+  );
+
+  return (page) => {
+    const corps = page.indexable && page.genre === 'publique' ? contenus[page.chemin] ?? apres : apres;
+    return `${avant}${balisesDeLaPage(racine, page)}${corps}`;
+  };
 }
