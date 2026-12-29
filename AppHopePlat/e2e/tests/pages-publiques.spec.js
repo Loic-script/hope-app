@@ -53,7 +53,7 @@ test('la politique de confidentialite : sommaire, articles, contact', async ({ p
   await sansDebordement(page);
 });
 
-test('sans session, l administration renvoie vers la porte unique, le choix "Aucun" fait', async ({ page }) => {
+test('sans session, l administration renvoie vers la porte unique, le choix "Admin" fait', async ({ page }) => {
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/authentification\?type=aucun$/);
   await expect(page.locator('#typeConnexion')).toHaveValue('aucun');

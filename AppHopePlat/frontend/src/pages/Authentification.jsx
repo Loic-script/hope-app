@@ -6,13 +6,13 @@ import HopeLogo from '../components/HopeLogo.jsx';
 import MadagascarSilhouette from '../components/MadagascarSilhouette.jsx';
 import photoHope from '../assets/hope-couverture.jpg';
 import {
+  IconeBouclier,
   IconeCadenas,
   IconeChevronBas,
   IconeCoeur,
   IconeFleche,
   IconeGroupe,
   IconeImmeuble,
-  IconeNeutre,
   IconeOeil,
   IconeOeilBarre,
   IconePoigneeMain,
@@ -36,7 +36,7 @@ const TYPES_PAR_DEFAUT = [
   { cle: 'bailleur', libelle: 'Bailleur', validationRequise: true },
 ];
 
-const AUCUN = { cle: 'aucun', libelle: 'Aucun', validationRequise: false };
+const AUCUN = { cle: 'aucun', libelle: 'Admin', validationRequise: false };
 
 const SITE_PUBLIC = import.meta.env.VITE_SITE_URL ?? '/';
 
@@ -597,7 +597,7 @@ const ICONES_TYPES = {
   donateur: IconeCoeur,
   benevole: IconePoigneeMain,
   bailleur: IconeImmeuble,
-  aucun: IconeNeutre,
+  aucun: IconeBouclier,
 };
 
 function ChampType({ id, types, valeur, onChange, erreur, disabled, invite }) {
